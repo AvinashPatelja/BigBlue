@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BigBlue Sports Ventures | Train. Play. Build. Experience.</title>
+<meta name="description" content="Gymnastics, badminton, sports infrastructure and sports events in JP Nagar, Bengaluru.">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#041a4d;
+  --blue:#0b4fb3;
+  --mid:#1e7bff;
+  --sky:#4cc3ff;
+  --ice:#eaf4ff;
+  --white:#fff;
+  --ink:#12233f;
+  --mute:#5b6b85;
+  --gold:#ffb703;
+  --amber:#ff9500;
+  --coral:#ff5c7a;
+  --magenta:#e64398;
+  --lime:#8de971;
+  --gradient-energy:linear-gradient(135deg,#1e7bff 0%,#4cc3ff 50%,#ffb703 100%);
+  --gradient-flame:linear-gradient(135deg,#ff5c7a 0%,#ffb703 100%);
+  --gradient-sky:linear-gradient(135deg,#0b4fb3 0%,#4cc3ff 100%);
+  --gradient-hero:linear-gradient(120deg,#041a4d 0%,#0b4fb3 45%,#1e7bff 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Inter,sans-serif;color:var(--ink);background:#fff;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4,.logo{font-family:Poppins,sans-serif;line-height:1.2}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+section{padding:90px 0;position:relative}
+.alt{background:var(--ice);position:relative;overflow:hidden}
+.alt::before{content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(76,195,255,.18) 0%,transparent 70%);animation:float-slow 18s ease-in-out infinite}
+.alt::after{content:"";position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,3,.12) 0%,transparent 70%);animation:float-slow 22s ease-in-out infinite reverse}
+.eyebrow{display:inline-block;font:600 .8rem Poppins;letter-spacing:.18em;color:var(--mid);margin-bottom:10px;position:relative;padding-left:40px}
+.eyebrow::before{content:"";position:absolute;left:0;top:50%;width:30px;height:2px;background:linear-gradient(90deg,var(--gold),var(--mid));transform:translateY(-50%)}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);color:var(--navy);margin-bottom:14px;position:relative}
+.lead{color:var(--mute);max-width:720px;font-size:1.08rem}
+.center{text-align:center}.center .lead{margin:auto}
+.center .eyebrow{padding-left:0}
+.center .eyebrow::before{display:none}
+
+/* Buttons with gymnastics bounce */
+.btn{display:inline-block;padding:14px 32px;border-radius:50px;font:600 .95rem Poppins;text-decoration:none;transition:all .35s cubic-bezier(.34,1.56,.64,1);border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;z-index:1}
+.btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .6s;z-index:-1}
+.btn:hover::before{left:100%}
+.btn.p{background:linear-gradient(135deg,var(--mid),var(--blue));color:#fff;box-shadow:0 8px 24px rgba(30,123,255,.35)}
+.btn.p:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px rgba(30,123,255,.5);background:linear-gradient(135deg,var(--gold),var(--amber))}
+.btn.o{border-color:#fff;color:#fff;backdrop-filter:blur(10px);background:rgba(255,255,255,.08)}
+.btn.o:hover{background:#fff;color:var(--navy);transform:translateY(-4px) scale(1.03);box-shadow:0 14px 32px rgba(255,255,255,.3)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s;background:rgba(4,26,77,0);backdrop-filter:blur(0)}
+nav.s{background:rgba(4,26,77,.92);box-shadow:0 4px 30px rgba(0,0,0,.25);backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{color:#fff;font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:.02em}.logo span{color:var(--sky)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a.l{color:#fff;text-decoration:none;font:500 .9rem Poppins;opacity:.85;position:relative;padding:4px 0;transition:.3s}
+nav a.l:hover{opacity:1;transform:translateY(-2px)}
+nav a.l.on{opacity:1}
+nav a.l.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:linear-gradient(90deg,var(--gold),var(--sky));border-radius:3px;animation:slide-in .4s ease}
+@keyframes slide-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lg{height:52px;width:auto;margin-top:4px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4));transition:.4s}
+.lg:hover{transform:rotate(-5deg) scale(1.05)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* HERO with gymnastics drama */
+#home{position:relative;min-height:100vh;padding:0;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--navy)}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.1);transition:opacity 1.6s ease,transform 8s ease}
+.slide.a{opacity:1;transform:scale(1)}
+#home::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(4,26,77,.94) 0%,rgba(11,79,179,.65) 50%,rgba(4,26,77,.25) 100%)}
+#home::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 80% 20%,rgba(255,183,3,.18),transparent 50%),radial-gradient(circle at 20% 80%,rgba(76,195,255,.22),transparent 50%)}
+
+/* Floating gymnastics orbs */
+.orb{position:absolute;border-radius:50%;z-index:2;pointer-events:none;mix-blend-mode:screen;filter:blur(2px)}
+.orb.o1{width:120px;height:120px;background:radial-gradient(circle,rgba(255,183,3,.6),transparent 70%);top:15%;right:12%;animation:float-orb 12s ease-in-out infinite}
+.orb.o2{width:90px;height:90px;background:radial-gradient(circle,rgba(76,195,255,.7),transparent 70%);top:60%;right:25%;animation:float-orb 15s ease-in-out infinite reverse}
+.orb.o3{width:70px;height:70px;background:radial-gradient(circle,rgba(255,92,122,.5),transparent 70%);top:35%;right:8%;animation:float-orb 10s ease-in-out infinite}
+@keyframes float-orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-40px,30px) scale(1.15)}66%{transform:translate(30px,-25px) scale(.9)}}
+
+/* Gymnast silhouette doing flips */
+.flipper{position:absolute;right:8%;top:50%;transform:translateY(-50%);z-index:2;width:280px;height:280px;opacity:.18;pointer-events:none}
+.flipper svg{width:100%;height:100%;animation:flip-routine 8s ease-in-out infinite}
+@keyframes flip-routine{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(90deg) translateY(-20px)}50%{transform:rotate(180deg) translateY(0)}75%{transform:rotate(270deg) translateY(-20px)}}
+
+.hero{position:relative;z-index:3;padding-top:90px;max-width:720px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;margin-bottom:18px;animation:hero-enter 1s cubic-bezier(.34,1.56,.64,1) .2s both}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative;display:inline-block}
+.hero h1 em::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:4px;background:linear-gradient(90deg,var(--gold),var(--sky));border-radius:2px;transform-origin:left;animation:underline-sweep 1.4s ease .8s both}
+@keyframes underline-sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hero-enter{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero p{font-size:1.15rem;opacity:.92;margin-bottom:26px;animation:hero-enter 1s ease .4s both}
+.tag{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px;animation:hero-enter 1s ease .6s both}
+.tag b{font:600 .8rem Poppins;letter-spacing:.14em;padding:8px 18px;border-radius:30px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);transition:.4s;cursor:default;position:relative;overflow:hidden}
+.tag b:nth-child(1){animation:pop-in .5s cubic-bezier(.34,1.56,.64,1) .8s both}
+.tag b:nth-child(2){animation:pop-in .5s cubic-bezier(.34,1.56,.64,1) .95s both}
+.tag b:nth-child(3){animation:pop-in .5s cubic-bezier(.34,1.56,.64,1) 1.1s both}
+.tag b:nth-child(4){animation:pop-in .5s cubic-bezier(.34,1.56,.64,1) 1.25s both}
+.tag b:hover{background:linear-gradient(135deg,var(--gold),var(--amber));border-color:transparent;transform:translateY(-3px) scale(1.05);box-shadow:0 10px 25px rgba(255,183,3,.4)}
+@keyframes pop-in{from{opacity:0;transform:scale(.5) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.hero .btn{margin:0 10px 10px 0;animation:hero-enter 1s ease 1.4s both}
+
+/* Scroll indicator */
+.scroll-ind{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font:500 .75rem Poppins;letter-spacing:.2em;opacity:.7;text-align:center;animation:fade-in 1.5s ease 2s both}
+.scroll-ind::after{content:"";display:block;width:2px;height:40px;background:linear-gradient(to bottom,var(--sky),transparent);margin:10px auto 0;animation:scroll-bounce 2s ease-in-out infinite}
+@keyframes scroll-bounce{0%,100%{transform:scaleY(1);transform-origin:top}50%{transform:scaleY(.4);transform-origin:top}}
+@keyframes fade-in{from{opacity:0}to{opacity:.7}}
+
+.dots{position:absolute;z-index:3;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:.4s}
+.dots i.a{background:linear-gradient(90deg,var(--gold),var(--sky));width:36px;border-radius:6px;box-shadow:0 0 15px rgba(255,183,3,.6)}
+
+/* stats with pulse */
+.stats{background:linear-gradient(120deg,var(--navy) 0%,var(--blue) 50%,var(--mid) 100%);color:#fff;padding:56px 0;position:relative;overflow:hidden}
+.stats::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--sky),var(--coral),var(--gold));background-size:200% 100%;animation:shimmer 4s linear infinite}
+@keyframes shimmer{to{background-position:200% 0}}
+.stats .g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;position:relative}
+.stats > .wrap > div{transition:.4s;padding:10px;border-radius:14px;cursor:default}
+.stats > .wrap > div:hover{transform:translateY(-6px);background:rgba(255,255,255,.08)}
+.stats strong{display:block;font:800 2.8rem Poppins;background:linear-gradient(135deg,var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:.4s}
+.stats > .wrap > div:hover strong{transform:scale(1.1)}
+.stats span{font-size:.92rem;opacity:.9;font-weight:500}
+
+/* about */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}
+.pil{background:#fff;border-radius:18px;padding:26px 14px;text-align:center;box-shadow:0 8px 28px rgba(11,79,179,.1);font:600 .9rem Poppins;color:var(--navy);transition:all .45s cubic-bezier(.34,1.56,.64,1);cursor:pointer;position:relative;overflow:hidden;border:2px solid transparent}
+.pil::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--mid));transform:scaleX(0);transform-origin:left;transition:.4s}
+.pil:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 20px 40px rgba(11,79,179,.2);border-color:rgba(255,183,3,.3)}
+.pil:hover::before{transform:scaleX(1)}
+.pil:hover .ic{background:linear-gradient(135deg,var(--gold),var(--amber));transform:rotate(360deg) scale(1.1)}
+.pil:hover .ic svg{stroke:#fff}
+.ic{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:var(--ice);display:grid;place-items:center;transition:all .6s cubic-bezier(.34,1.56,.64,1)}
+.ic svg{width:30px;height:30px;stroke:var(--mid);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.4s}
+
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(11,79,179,.1);border-top:4px solid var(--mid);transition:all .4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;right:0;width:100px;height:100px;background:radial-gradient(circle at top right,rgba(255,183,3,.15),transparent 70%);opacity:0;transition:.5s}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(11,79,179,.18);border-top-color:var(--gold)}
+.card:hover::after{opacity:1}
+.card h3{color:var(--blue);margin-bottom:8px}
+
+.phil{margin-top:26px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:20px;padding:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font:600 1rem Poppins;position:relative;overflow:hidden}
+.phil::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,183,3,.15) 0%,transparent 40%);animation:rotate-bg 20s linear infinite}
+@keyframes rotate-bg{to{transform:rotate(360deg)}}
+.phil > div{position:relative;z-index:1;padding:10px;transition:.3s}
+.phil > div:hover{transform:translateY(-4px)}
+.phil span{background:linear-gradient(135deg,var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:block;font-size:1.4rem;margin-bottom:4px}
+
+.photo{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(6,38,90,.3);transition:.5s;position:relative}
+.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 0%,transparent 60%,rgba(255,183,3,.15) 100%);z-index:1;pointer-events:none}
+.photo:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(6,38,90,.4)}
+.photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:.6s}
+.photo:hover img{transform:scale(1.06)}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:70px}
+.svc.r .photo,.svc.r .vis{order:2}
+.num{font:800 4.5rem Poppins;background:linear-gradient(135deg,rgba(30,123,255,.25),rgba(255,183,3,.35));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;display:inline-block}
+.svc h3{font-size:1.9rem;color:var(--navy)}
+.svc h4{color:var(--mid);margin:6px 0 12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.chips span{background:#fff;border:1px solid #cfe2ff;color:var(--blue);padding:8px 16px;border-radius:30px;font-size:.88rem;font-weight:500;transition:.35s;cursor:default}
+.chips span:hover{background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border-color:transparent;transform:translateY(-3px);box-shadow:0 8px 18px rgba(255,183,3,.35)}
+.alt .chips span{background:#fff}
+
+.vis{border-radius:24px;background:linear-gradient(135deg,var(--blue),var(--mid) 60%,var(--sky));padding:34px;color:#fff;box-shadow:0 20px 45px rgba(6,38,90,.28);position:relative;overflow:hidden}
+.vis::before{content:"";position:absolute;top:-80px;right:-80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,3,.4),transparent 70%);animation:float-slow 10s ease-in-out infinite}
+@keyframes float-slow{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,20px)}}
+.court{background:linear-gradient(135deg,#0a8f4e,#06723d);border:3px solid #fff;border-radius:8px;aspect-ratio:2/1;position:relative;margin-bottom:20px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.court::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%)}
+.court::after{content:"";position:absolute;inset:14% 6%;border:2px solid #fff;border-radius:4px}
+.courts4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;position:relative;z-index:1}
+.courts4 div{background:rgba(255,255,255,.18);border:2px solid #fff;border-radius:10px;aspect-ratio:1.5;display:grid;place-items:center;font:700 1.1rem Poppins;transition:.4s;cursor:default;position:relative;overflow:hidden}
+.courts4 div::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),transparent);opacity:0;transition:.4s}
+.courts4 div:hover{transform:scale(1.05) rotate(-2deg);box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.courts4 div:hover::before{opacity:.3}
+.courts4 div span{position:relative;z-index:1}
+.big{display:flex;gap:30px;position:relative;z-index:1}
+.big div{transition:.4s}
+.big div:hover{transform:translateY(-4px)}
+.big div strong{display:block;font:800 2.6rem Poppins;background:linear-gradient(135deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.big div span{font-size:.85rem;opacity:.9}
+
+.who{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.who .card{padding:22px 16px;text-align:center;border-top-width:3px;transition:all .45s cubic-bezier(.34,1.56,.64,1)}
+.who .card:hover{transform:translateY(-10px) rotate(1deg)}
+.who .card:hover .ic{background:linear-gradient(135deg,var(--gold),var(--amber));transform:rotate(-15deg) scale(1.1)}
+.who .card:hover .ic svg{stroke:#fff}
+.who h4{font-size:.92rem;color:var(--navy);margin-bottom:6px}
+.who p{font-size:.8rem;color:var(--mute);line-height:1.5}
+
+.steps{display:flex;gap:0;margin-top:24px;flex-wrap:wrap}
+.steps div{flex:1;min-width:130px;background:linear-gradient(135deg,var(--mid),var(--blue));color:#fff;padding:16px 10px 16px 26px;font:500 .85rem Poppins;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%);margin-right:-10px;transition:.4s;position:relative;overflow:hidden}
+.steps div:nth-child(even){background:linear-gradient(135deg,var(--blue),var(--navy))}
+.steps div:first-child{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+.steps div:hover{transform:translateY(-4px);filter:brightness(1.15)}
+
+.cta{margin-top:20px;font:600 1.05rem Poppins;color:var(--navy)}
+.cta a{color:var(--mid);position:relative;text-decoration:none;transition:.3s}
+.cta a::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),var(--mid));transform:scaleX(0);transform-origin:left;transition:.3s}
+.cta a:hover::after{transform:scaleX(1)}
+.cta a:hover{color:var(--amber)}
+
+.evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.evgrid div{background:#fff;border-radius:14px;padding:16px;font-size:.88rem;font-weight:500;color:var(--navy);box-shadow:0 5px 15px rgba(11,79,179,.08);border-left:4px solid var(--sky);transition:.4s;cursor:default}
+.evgrid div:hover{transform:translateX(6px);border-left-color:var(--gold);box-shadow:0 8px 24px rgba(255,183,3,.2)}
+
+.tagline{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:18px;padding:20px 26px;font:600 1.1rem Poppins;margin-top:18px;position:relative;overflow:hidden}
+.tagline::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);animation:shine 3s linear infinite}
+@keyframes shine{to{left:100%}}
+.tagline span{background:linear-gradient(135deg,var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px;margin-top:36px}
+.gal div{overflow:hidden;border-radius:16px;position:relative;cursor:pointer;box-shadow:0 8px 24px rgba(11,79,179,.12)}
+.gal div::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(4,26,77,.3),transparent 50%,rgba(255,183,3,.2));opacity:0;transition:.5s;pointer-events:none}
+.gal div:hover::after{opacity:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.gal div:hover img{transform:scale(1.12) rotate(-1deg)}
+.gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
+
+/* founder */
+#founder{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 50%,#0a2d6a 100%);color:#fff;position:relative;overflow:hidden}
+#founder::before{content:"";position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,3,.12),transparent 60%);animation:float-slow 20s ease-in-out infinite}
+#founder::after{content:"";position:absolute;bottom:-200px;left:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(76,195,255,.15),transparent 60%);animation:float-slow 25s ease-in-out infinite reverse}
+#founder .wrap{position:relative;z-index:1}
+#founder h2{color:#fff}
+.fgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.fphoto{aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#164a9c,#0a2d6a);border:3px solid rgba(255,255,255,.3);display:grid;place-items:center;position:sticky;top:90px;box-shadow:0 25px 60px rgba(0,0,0,.4);transition:.5s}
+.fphoto:hover{transform:translateY(-6px);box-shadow:0 35px 70px rgba(0,0,0,.5)}
+.fphoto img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.6s}
+.fphoto:hover img{transform:scale(1.03)}
+.fphoto .ph{font:800 5rem Poppins;color:rgba(255,255,255,.35)}
+.fname{font:700 1.4rem Poppins;background:linear-gradient(135deg,var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2px}
+.role{opacity:.8;margin-bottom:22px}
+#founder p{opacity:.92;margin-bottom:14px}
+#founder h4{color:var(--sky);margin:24px 0 8px;font-size:1.1rem;position:relative;padding-left:20px}
+#founder h4::before{content:"";position:absolute;left:0;top:50%;width:12px;height:2px;background:var(--gold);transform:translateY(-50%)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0;text-align:center}
+.tl div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:16px 8px;font:500 .8rem Poppins;transition:.4s;cursor:default;backdrop-filter:blur(10px)}
+.tl div:hover{background:rgba(255,183,3,.2);border-color:var(--gold);transform:translateY(-4px) scale(1.03)}
+.tl b{display:block;font-size:1.6rem;margin-bottom:4px;transition:.4s}
+.tl div:hover b{transform:scale(1.2) rotate(-10deg)}
+.quote{border-left:4px solid var(--gold);padding:10px 0 10px 22px;font:600 1.05rem Poppins;margin:20px 0;background:linear-gradient(90deg,rgba(255,183,3,.08),transparent);border-radius:0 12px 12px 0;padding-right:16px;padding-top:14px;padding-bottom:14px}
+
+/* stages */
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px;position:relative}
+.stages::before{content:"";position:absolute;top:34px;left:6%;right:6%;height:4px;background:linear-gradient(90deg,var(--sky),var(--blue),var(--gold));border-radius:2px}
+.stg{background:#fff;border-radius:20px;padding:0 18px 24px;text-align:center;box-shadow:0 10px 30px rgba(11,79,179,.1);position:relative;transition:all .45s cubic-bezier(.34,1.56,.64,1);cursor:pointer;border:2px solid transparent}
+.stg:hover{transform:translateY(-10px);box-shadow:0 25px 50px rgba(11,79,179,.2);border-color:rgba(255,183,3,.4)}
+.stg .ic{width:72px;height:72px;margin:0 auto 10px;background:linear-gradient(135deg,var(--mid),var(--blue));border:5px solid #fff;position:relative;top:0;box-shadow:0 10px 25px rgba(11,79,179,.3);transition:all .5s cubic-bezier(.34,1.56,.64,1)}
+.stg:hover .ic{background:linear-gradient(135deg,var(--gold),var(--amber));transform:rotate(360deg) scale(1.08);box-shadow:0 15px 30px rgba(255,183,3,.4)}
+.stg .ic svg{stroke:#fff}
+.stg h4{color:var(--navy);font-size:1rem}
+.stg .age{color:var(--mid);font:600 .8rem Poppins;margin-bottom:10px;transition:.3s}
+.stg:hover .age{color:var(--amber)}
+.stg ul{list-style:none;text-align:left;font-size:.84rem;color:var(--mute)}
+.stg li{padding:5px 0 5px 18px;position:relative;line-height:1.4}
+.stg li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--mid));transition:.3s}
+.stg:hover li::before{background:linear-gradient(135deg,var(--gold),var(--amber));transform:scale(1.3)}
+.stg li b{color:var(--navy);font-weight:600}
+
+.agetag{margin-top:14px;font:500 .85rem Poppins;color:var(--blue)}
+.agetag b{background:var(--ice);border:1px solid #cfe2ff;padding:5px 14px;border-radius:20px;font-weight:600;display:inline-block;margin:2px;transition:.3s}
+.agetag b:hover{background:linear-gradient(135deg,var(--gold),var(--amber));color:#fff;border-color:transparent;transform:translateY(-2px)}
+
+.partners{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.partners div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 20px;border-left:4px solid var(--gold);backdrop-filter:blur(10px);transition:.4s}
+.partners div:hover{background:rgba(255,183,3,.15);transform:translateY(-4px)}
+.partners b{display:block;font-family:Poppins}
+.partners span{font-size:.85rem;opacity:.8}
+
+.lifeline{text-align:center;margin-top:30px;font:600 1.1rem Poppins;color:var(--navy);padding:20px;background:linear-gradient(135deg,rgba(76,195,255,.1),rgba(255,183,3,.1));border-radius:16px}
+.lifeline span{background:linear-gradient(135deg,var(--mid),var(--amber));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.why .card{text-align:center;padding:28px 18px;transition:all .45s cubic-bezier(.34,1.56,.64,1)}
+.why .card:hover{transform:translateY(-10px) scale(1.03)}
+.why h4{color:var(--navy);margin-bottom:8px;font-size:1rem}
+.why p{font-size:.85rem;color:var(--mute);line-height:1.5}
+
+.core{margin-top:34px;text-align:center;background:#fff;border-radius:20px;padding:30px;box-shadow:0 12px 32px rgba(11,79,179,.1);position:relative;overflow:hidden;border:2px solid rgba(255,183,3,.2)}
+.core::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--mid),var(--sky),var(--gold));background-size:200% 100%;animation:shimmer 3s linear infinite}
+.core b{background:linear-gradient(135deg,var(--mid),var(--amber));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.15rem}
+
+/* ecosystem */
+.eco{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;position:relative}
+.eco::before{content:"";position:absolute;top:44px;left:12%;right:12%;height:4px;background:repeating-linear-gradient(90deg,var(--sky) 0 12px,var(--gold) 12px 24px,transparent 24px 36px);background-size:36px 100%;animation:flow-dash 3s linear infinite}
+@keyframes flow-dash{to{background-position:36px 0}}
+.node{text-align:center;padding:0 14px;position:relative;transition:.4s;cursor:default}
+.node:hover{transform:translateY(-8px)}
+.node .c{width:94px;height:94px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--mid),var(--blue));display:grid;place-items:center;color:#fff;font:700 .85rem Poppins;letter-spacing:.1em;box-shadow:0 12px 30px rgba(11,79,179,.4);border:5px solid #fff;transition:all .5s cubic-bezier(.34,1.56,.64,1);position:relative}
+.node:nth-child(1) .c{background:linear-gradient(135deg,var(--mid),var(--blue))}
+.node:nth-child(2) .c{background:linear-gradient(135deg,var(--sky),var(--mid))}
+.node:nth-child(3) .c{background:linear-gradient(135deg,var(--amber),var(--gold))}
+.node:nth-child(4) .c{background:linear-gradient(135deg,var(--coral),var(--amber))}
+.node:hover .c{transform:rotate(360deg) scale(1.1);box-shadow:0 18px 40px rgba(255,183,3,.5)}
+.node h4{color:var(--navy);font-size:1.1rem}
+.node p{font-size:.88rem;color:var(--mute)}
+
+.bigtag{margin-top:50px;text-align:center;font:800 clamp(1.4rem,3.5vw,2.3rem) Poppins;color:var(--navy);padding:20px}
+.bigtag span{background:linear-gradient(135deg,var(--mid),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* contact */
+#contact{background:linear-gradient(135deg,var(--navy),#0a2d6a);color:#fff;position:relative;overflow:hidden}
+#contact::before{content:"";position:absolute;top:-150px;right:-150px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,3,.12),transparent 60%);animation:float-slow 18s ease-in-out infinite}
+#contact::after{content:"";position:absolute;bottom:-150px;left:-150px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(76,195,255,.15),transparent 60%);animation:float-slow 22s ease-in-out infinite reverse}
+#contact .wrap{position:relative;z-index:1}
+#contact h2{color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;margin-top:30px}
+.ci{display:flex;gap:16px;margin:20px 0;align-items:flex-start;transition:.3s}
+.ci:hover{transform:translateX(6px)}
+.ci .ic{background:rgba(255,255,255,.12);flex:none;margin:0;backdrop-filter:blur(10px);transition:.4s}
+.ci:hover .ic{background:linear-gradient(135deg,var(--gold),var(--amber));transform:rotate(-10deg) scale(1.1)}
+.ci:hover .ic svg{stroke:#fff}
+.ci .ic svg{stroke:var(--sky)}
+.ci a{color:#fff;transition:.3s}
+.ci a:hover{color:var(--gold)}
+
+.help{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.help div{background:rgba(255,255,255,.08);border-radius:14px;padding:16px;font-size:.85rem;backdrop-filter:blur(10px);transition:.4s;border:1px solid rgba(255,255,255,.08)}
+.help div:hover{background:rgba(255,183,3,.1);border-color:var(--gold);transform:translateY(-4px)}
+.help b{display:block;color:var(--gold);font-family:Poppins;margin-bottom:4px}
+
+form{background:#fff;color:var(--ink);border-radius:24px;padding:32px;box-shadow:0 25px 60px rgba(0,0,0,.35);position:relative}
+form::before{content:"";position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;background:linear-gradient(135deg,var(--gold),var(--sky),var(--mid),var(--gold));background-size:300% 300%;animation:gradient-border 6s ease infinite;border-radius:24px;z-index:-1;opacity:.6}
+@keyframes gradient-border{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+form h3{color:var(--navy);margin-bottom:16px}
+label{display:block;font:500 .85rem Poppins;margin:14px 0 6px;color:var(--navy)}
+input,select,textarea{width:100%;padding:13px 16px;border:1.5px solid #cfe2ff;border-radius:12px;font:inherit;background:#f7fbff;transition:.3s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--mid);box-shadow:0 0 0 4px rgba(30,123,255,.15);background:#fff}
+form .btn{margin-top:20px;width:100%;border:0}
+.note{font-size:.75rem;color:var(--mute);margin-top:12px;text-align:center}
+
+footer{background:#021233;color:#b9c8e3;padding:50px 0 26px;font-size:.88rem;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--mid),var(--gold),var(--sky),var(--coral),var(--mid));background-size:200% 100%;animation:shimmer 5s linear infinite}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer a{color:#b9c8e3;text-decoration:none;display:block;margin:5px 0;transition:.3s;position:relative;padding-left:0}
+footer a:hover{color:var(--gold);padding-left:8px}
+footer h5{color:#fff;font:600 .95rem Poppins;margin-bottom:10px}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:20px;text-align:center;font-size:.8rem}
+
+/* Reveal animations */
+.rv{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.34,1.56,.64,1)}
+.rv.v{opacity:1;transform:none}
+.rv-left{opacity:0;transform:translateX(-40px);transition:all .9s cubic-bezier(.34,1.56,.64,1)}
+.rv-left.v{opacity:1;transform:none}
+.rv-right{opacity:0;transform:translateX(40px);transition:all .9s cubic-bezier(.34,1.56,.64,1)}
+.rv-right.v{opacity:1;transform:none}
+.rv-scale{opacity:0;transform:scale(.85);transition:all .9s cubic-bezier(.34,1.56,.64,1)}
+.rv-scale.v{opacity:1;transform:none}
+
+/* Stagger reveal for children */
+.rv.v > *{animation:stagger-up .7s cubic-bezier(.34,1.56,.64,1) both}
+.pillars.rv.v > *:nth-child(1){animation-delay:.1s}
+.pillars.rv.v > *:nth-child(2){animation-delay:.2s}
+.pillars.rv.v > *:nth-child(3){animation-delay:.3s}
+.pillars.rv.v > *:nth-child(4){animation-delay:.4s}
+.who.rv > *,.why.rv > *,.stages.rv > *,.eco.rv > *{opacity:0}
+.who.rv.v > *,.why.rv.v > *,.stages.rv.v > *,.eco.rv.v > *{animation:stagger-up .7s cubic-bezier(.34,1.56,.64,1) both}
+.stages.rv.v > *:nth-child(1),.who.rv.v > *:nth-child(1),.why.rv.v > *:nth-child(1),.eco.rv.v > *:nth-child(1){animation-delay:.1s}
+.stages.rv.v > *:nth-child(2),.who.rv.v > *:nth-child(2),.why.rv.v > *:nth-child(2),.eco.rv.v > *:nth-child(2){animation-delay:.2s}
+.stages.rv.v > *:nth-child(3),.who.rv.v > *:nth-child(3),.why.rv.v > *:nth-child(3),.eco.rv.v > *:nth-child(3){animation-delay:.3s}
+.stages.rv.v > *:nth-child(4),.who.rv.v > *:nth-child(4),.why.rv.v > *:nth-child(4),.eco.rv.v > *:nth-child(4){animation-delay:.4s}
+.stages.rv.v > *:nth-child(5),.who.rv.v > *:nth-child(5),.why.rv.v > *:nth-child(5){animation-delay:.5s}
+@keyframes stagger-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Cursor trail */
+.trail{position:fixed;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--gold),transparent);pointer-events:none;z-index:9999;mix-blend-mode:screen;transition:transform .15s;opacity:0}
+
+/* Floating back-to-top */
+.toTop{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--mid),var(--blue));color:#fff;display:grid;place-items:center;cursor:pointer;z-index:45;opacity:0;transform:translateY(20px) scale(.8);transition:.4s;box-shadow:0 10px 25px rgba(30,123,255,.4);border:none;font-size:1.3rem}
+.toTop.show{opacity:1;transform:translateY(0) scale(1)}
+.toTop:hover{background:linear-gradient(135deg,var(--gold),var(--amber));transform:translateY(-6px) scale(1.1);box-shadow:0 15px 35px rgba(255,183,3,.5)}
+
+@media(max-width:900px){
+ .stages{grid-template-columns:1fr 1fr}.stages::before{display:none}
+ nav ul{position:fixed;inset:68px 0 auto 0;background:var(--navy);flex-direction:column;padding:24px;gap:16px;display:none}
+ nav ul.o{display:flex;animation:slide-down .4s ease}
+ @keyframes slide-down{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+ .burger{display:block}
+ .two,.svc,.fgrid,.cgrid,footer .g,.vm{grid-template-columns:1fr}
+ .svc.r .photo,.svc.r .vis{order:0}
+ .stats .g,.pillars,.eco,.tl{grid-template-columns:1fr 1fr}
+ .eco::before{display:none}
+ .eco{gap:26px 0}
+ .who,.why{grid-template-columns:1fr 1fr}.phil{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr}.fphoto{position:static;max-width:320px;margin:auto}
+ section{padding:64px 0}.evgrid{grid-template-columns:1fr 1fr}
+ .flipper{display:none}
+ .toTop{bottom:20px;right:20px;width:44px;height:44px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#home" aria-label="BigBlue Sports Ventures"><img src="images/logo.jpg" alt="BigBlue Sports Ventures" class="lg"></a>
+ <button class="burger" id="bg" aria-label="Menu">&#9776;</button>
+ <ul id="menu">
+  <li><a class="l" href="#home">Home</a></li>
+  <li><a class="l" href="#about">About</a></li>
+  <li><a class="l" href="#services">Services</a></li>
+  <li><a class="l" href="#stages">Every Age</a></li>
+  <li><a class="l" href="#gallery">Gallery</a></li>
+  <li><a class="l" href="#founder">Founder</a></li>
+  <li><a class="l" href="#why">Why BigBlue</a></li>
+  <li><a class="l" href="#contact">Contact</a></li>
+ </ul>
+</div></nav>
+
+<!-- HERO with gymnastics drama -->
+<header id="home">
+ <div class="slide a" style="background-image:url(images/7.webp)"></div>
+ <div class="slide" style="background-image:url(images/1.webp)"></div>
+ <div class="slide" style="background-image:url(images/3.webp)"></div>
+ <div class="slide" style="background-image:url(images/2.webp)"></div>
+ <div class="slide" style="background-image:url(images/4.webp)"></div>
+ <div class="slide" style="background-image:url(images/5.webp)"></div>
+ <div class="slide" style="background-image:url(images/6.webp)"></div>
+
+ <!-- Floating orbs -->
+ <div class="orb o1"></div>
+ <div class="orb o2"></div>
+ <div class="orb o3"></div>
+
+ <!-- Gymnast flipping silhouette -->
+ <div class="flipper">
+  <svg viewBox="0 0 200 200" fill="none" stroke="#ffb703" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+   <circle cx="100" cy="60" r="12"/>
+   <path d="M100 72 L100 115 M100 90 L75 70 M100 90 L125 70 M100 115 L80 160 M100 115 L120 160"/>
+  </svg>
+ </div>
+
+ <div class="wrap"><div class="hero">
+  <h1>Building a Healthier Nation.<br><em>Nurturing Tomorrow's Champions.</em></h1>
+  <p>From coaching and sporting facilities to infrastructure development and events, BigBlue Sports Ventures is building an ecosystem around sport &mdash; for every age, from a toddler's first steps to a senior's weekly game.</p>
+  <div class="tag"><b>TRAIN</b><b>PLAY</b><b>BUILD</b><b>EXPERIENCE</b></div>
+  <a class="btn p" href="#services">Explore BigBlue</a><a class="btn o" href="#contact">Get in Touch</a>
+ </div></div>
+ <div class="dots" id="dots"></div>
+ <div class="scroll-ind">SCROLL</div>
+</header>
+
+<div class="stats"><div class="wrap g">
+ <div><strong data-n="4000">0</strong><span>sq. ft. gymnastics studio</span></div>
+ <div><strong data-n="17" data-s="+">0</strong><span>dedicated badminton courts</span></div>
+ <div><strong data-n="4">0</strong><span>sporting verticals</span></div>
+ <div><strong data-n="5">0</strong><span>institution types we serve</span></div>
+</div></div>
+
+<section id="about"><div class="wrap">
+ <div class="two">
+  <div class="rv-left">
+   <span class="eyebrow">ABOUT US</span>
+   <h2>Passion for Sport. Commitment to Excellence.</h2>
+   <p class="lead">BigBlue Sports Ventures is a multi-disciplinary sports company committed to making sport more accessible, engaging and impactful.</p>
+   <p style="margin-top:14px;color:var(--mute)">At the heart of BigBlue is a simple belief: great sporting experiences begin with the right environment, the right guidance and the right opportunities.</p>
+  </div>
+  <div class="photo rv-right"><img src="images/6.webp" alt="Young gymnast training at BigBlue" loading="lazy"></div>
+ </div>
+ <div class="pillars rv">
+  <div class="pil"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M4 20l4-7 4 3 4-6 4 10M8 13l-2-3"/></svg></div>Gymnastics</div>
+  <div class="pil"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="16" r="3"/><path d="M10 14l9-10M14 4h6v6"/></svg></div>Badminton</div>
+  <div class="pil"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></div>Sports Infrastructure</div>
+  <div class="pil"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM6 5H3v2a3 3 0 003 3M18 5h3v2a3 3 0 01-3 3M12 13v4M8 20h8"/></svg></div>Sports Events</div>
+ </div>
+ <div class="vm">
+  <div class="card rv-left"><h3>Our Vision</h3><p>To create widespread awareness about health and wellness through sport, inspiring people of all ages to embrace an active lifestyle while identifying, nurturing and empowering talented young athletes to pursue excellence and aspire to represent the nation on the international stage.</p></div>
+  <div class="card rv-right"><h3>Our Mission</h3><p>To create quality sporting environments, coaching programmes, infrastructure and experiences that encourage participation, enable development and help build a stronger sporting culture.</p></div>
+ </div>
+ <div class="phil rv-scale"><div><span>Train</span>with Passion</div><div><span>Play</span>with Purpose</div><div><span>Build</span>with Expertise</div><div><span>Experience</span>Sport</div></div>
+</div></section>
+
+<section id="services" class="alt"><div class="wrap">
+ <div class="center rv"><span class="eyebrow">OUR SERVICES</span><h2>One Vision. Four Sporting Verticals.</h2>
+ <p class="lead">Coaching, sporting facilities, infrastructure development and event management &mdash; an integrated range of sports services.</p></div>
+
+ <!-- Gymnastics -->
+ <div class="svc">
+  <div class="photo rv-left"><img src="images/1.webp" alt="Gymnast on balance beam" loading="lazy"></div>
+  <div class="rv-right">
+   <div class="num">01</div><h3>Gymnastics</h3><h4>Building Strength. Balance. Confidence.</h4>
+   <p style="color:var(--mute)">A dedicated 4,000 sq. ft. studio with structured guidance, building strong foundations and progressive skills according to age and ability.</p>
+   <div class="chips"><span>Structured coaching</span><span>Motor skills &amp; body awareness</span><span>Hand-eye coordination</span><span>Beginner &amp; progressive training</span><span>Strength &amp; flexibility</span><span>Balance &amp; coordination</span><span>Skill development</span><span>Supportive environment</span></div>
+   <p class="agetag"><b>Toddlers</b> <b>Kids</b> <b>Adolescents</b></p><br><a class="btn p" href="#contact" data-i="Gymnastics">Discover Gymnastics at BigBlue</a>
+  </div>
+ </div>
+
+ <!-- Badminton -->
+ <div class="svc r">
+  <div class="vis rv-left">
+   <div class="courts4"><div><span>Court 1</span></div><div><span>Court 2</span></div><div><span>Court 3</span></div><div><span>+ more</span></div></div>
+   <div class="big"><div><strong>17+</strong><span>dedicated courts</span></div><div><strong>All</strong><span>ages &amp; skill levels</span></div></div>
+  </div>
+  <div class="rv-right">
+   <div class="num">02</div><h3>Badminton</h3><h4>Step on Court. Raise Your Game.</h4>
+   <p style="color:var(--mute)">Where the BigBlue journey has deep roots. Structured coaching to develop technique, movement, fitness, game awareness and confidence.</p>
+   <div class="chips"><span>Structured coaching</span><span>Beginner &amp; progressive programmes</span><span>Technique &amp; skills</span><span>Reaction time &amp; agility</span><span>Hand-eye coordination</span><span>Fitness &amp; court awareness</span><span>Practice &amp; playing opportunities</span></div>
+   <p class="agetag"><b>All ages</b> &mdash; toddlers to seniors</p><p class="cta">Train. Play. Improve. <a href="#contact" data-i="Badminton">Join BigBlue Badminton &rarr;</a></p>
+  </div>
+ </div>
+
+ <!-- Infrastructure -->
+ <div style="margin-top:70px" class="rv">
+  <div class="num">03</div><h3 style="font-size:1.9rem;color:var(--navy)">Sports Infrastructure</h3>
+  <h4 style="color:var(--mid);margin:6px 0 10px">From Vision to Venue.</h4>
+  <p class="lead">Design, development and construction support that turns ideas and available spaces into functional sporting environments &mdash; with a practical, sport-first perspective from people who operate facilities.</p>
+  <div class="steps"><div>Facility planning</div><div>Concept &amp; design</div><div>Space utilisation</div><div>Infrastructure development</div><div>Construction coordination</div><div>Project execution</div></div>
+  <div class="who">
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></div><h4>Schools &amp; Institutions</h4><p>Environments that encourage students to participate, train and compete.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8M19 21V8M12 3L3 8h18zM9 21v-8M15 21v-8"/></svg></div><h4>Colleges &amp; Universities</h4><p>Facilities for sporting programmes, recreation and competitive sport.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><h4>Clubs &amp; Academies</h4><p>Purpose-driven spaces for training, participation and performance.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V5h10v16M14 10h6v11M8 9h2M8 13h2M8 17h2"/></svg></div><h4>Apartments &amp; Communities</h4><p>Turning available spaces into amenities for healthier living.</p></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20c4-6 6-6 9-2s6 2 9-4M12 3v6M9 6l3 3 3-3"/></svg></div><h4>Resorts &amp; Hospitality</h4><p>Sports and recreation that enhance the guest experience.</p></div>
+  </div>
+  <p class="cta">Planning a Sports Facility? <a href="#contact" data-i="Sports Infrastructure">Talk to BigBlue &rarr;</a></p>
+ </div>
+
+ <!-- Events -->
+ <div style="margin-top:70px" class="rv">
+  <div class="num">04</div><h3 style="font-size:1.9rem;color:var(--navy)">Sports Events</h3>
+  <h4 style="color:var(--mid);margin:6px 0 10px">Bringing People Together Through Sport.</h4>
+  <p class="lead">Planning, coordinating and managing sporting events, backed by experience across sports management, events, marketing and creative communication.</p>
+  <div class="evgrid">
+   <div>Sports tournaments</div><div>School &amp; college events</div><div>Corporate sports events</div>
+   <div>Community programmes</div><div>Sports days</div><div>Recreational activities</div>
+   <div>Event planning &amp; coordination</div><div>Venue &amp; operational support</div><div>Participant management</div>
+  </div>
+  <div class="steps"><div>Plan it well</div><div>Execute it professionally</div><div>Make it memorable</div></div>
+  <p class="cta">Have a Sporting Event in Mind? <a href="#contact" data-i="Sports Events">Let's Make It Happen &rarr;</a></p>
+ </div>
+</div></section>
+
+<section id="stages"><div class="wrap">
+ <div class="center rv"><span class="eyebrow">SPORT FOR EVERY STAGE</span><h2>From a Toddler's First Steps to a Senior's Weekly Game</h2>
+ <p class="lead">What you gain from sport changes with age. BigBlue is built to support every stage.</p></div>
+ <div class="stages rv">
+  <div class="stg"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-5a6 6 0 0112 0v5"/></svg></div><h4>Toddlers</h4><div class="age">2&ndash;5 yrs</div><ul><li><b>Motor skills</b> (gross &amp; fine)</li><li><b>Hand-eye coordination</b></li><li>Balance &amp; body awareness</li><li>Learning through play</li></ul></div>
+  <div class="stg"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M4 20l4-7 4 3 4-6 4 10"/></svg></div><h4>Kids</h4><div class="age">6&ndash;10 yrs</div><ul><li>Coordination &amp; flexibility</li><li>Strength foundations</li><li>Discipline &amp; focus</li><li>Teamwork &amp; confidence</li></ul></div>
+  <div class="stg"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h4>Adolescents</h4><div class="age">10&ndash;17 yrs</div><ul><li>Skill progression</li><li>Competitive exposure</li><li>Stamina &amp; agility</li><li>Mental resilience</li><li>A healthy break from screens &amp; study stress</li></ul></div>
+  <div class="stg"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><h4>Adults</h4><div class="age">18&ndash;40 yrs</div><ul><li>Fitness &amp; weight management</li><li>Stress relief</li><li>Reaction time</li><li>A social routine</li></ul></div>
+  <div class="stg"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2 4.5 4.5 0 018 2c0 6-8 11-8 11z"/></svg></div><h4>Mid-age &amp; Seniors</h4><div class="age">40+ yrs</div><ul><li>Joint mobility</li><li>Balance &amp; heart health</li><li>Staying active</li><li>Social connection</li></ul></div>
+ </div>
+ <p class="lifeline rv">Gymnastics: <span>toddlers to teens</span> &nbsp;|&nbsp; Badminton: <span>all ages</span></p>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+ <div class="center rv"><span class="eyebrow">LIFE AT BIGBLUE</span><h2>Where Young Champions Grow</h2></div>
+ <div class="gal rv">
+  <div class="w"><img src="images/3.webp" alt="" loading="lazy"></div>
+  <div class="t"><img src="images/5.webp" alt="" loading="lazy"></div>
+  <div><img src="images/2.webp" alt="" loading="lazy"></div>
+  <div><img src="images/4.webp" alt="" loading="lazy"></div>
+  <div class="w"><img src="images/7.webp" alt="" loading="lazy"></div>
+  <div><img src="images/6.webp" alt="" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section id="founder"><div class="wrap">
+ <span class="eyebrow" style="color:var(--sky)">KNOW OUR FOUNDER</span>
+ <div class="fgrid">
+  <div class="fphoto rv-left">
+   <img src="images/founder.jpg" alt="Umesha Krishnappa" onerror="this.remove()">
+  </div>
+  <div class="rv-right">
+   <h2 style="margin-bottom:4px">A Lifelong Journey in Sport</h2>
+   <div class="fname">Umesha Krishnappa</div><div class="role">Founder &amp; Director, BigBlue Sports Ventures</div>
+   <div class="tl">
+    <div><b>&#127992;</b>State &amp; National-level player</div>
+    <div><b>&#127941;</b>Coach &amp; academy builder</div>
+    <div><b>&#127970;</b>Sports facility developer</div>
+    <div><b>&#128226;</b>Advertising &amp; marketing</div>
+    <div><b>&#127942;</b>Event management</div>
+   </div>
+   <p>For Umesha, sport has been more than a profession &mdash; it has been a lifelong pursuit. A former Karnataka State and National-level badminton player, he built an extensive career across badminton coaching, sports facility development and sports business management.</p>
+   <p>He has played an active role in developing badminton coaching in South Bengaluru, establishing and managing multiple sports academies and facilities, building coaching teams and organising competitive events.</p>
+   <h4>Working Alongside the Best</h4>
+   <p>His journey has been shaped by working alongside the best in the sport. All England Champion Pullela Gopichand and Indian Olympian Anup Sridhar were active partners in his sporting ventures.</p>
+   <div class="partners"><div><b>Pullela Gopichand</b><span>All England Champion</span></div><div><b>Anup Sridhar</b><span>Indian Olympian</span></div></div>
+   <h4>Beyond the Court</h4>
+   <p>Before dedicating himself fully to sport, Umesha built extensive experience across advertising, visual media, marketing, exhibitions and event management &mdash; developing skills in creativity, brand building, business development and operations. This combination of athlete, coach, sports entrepreneur, marketer and event professional shaped the vision for BigBlue.</p>
+   <h4>The Vision Behind BigBlue</h4>
+   <div class="quote">To encourage more people to embrace health and wellness through sport &mdash; and to identify, nurture and empower talented young athletes with the potential to achieve at the highest levels of competition.</div>
+   <p>Today that vision extends into facilities, infrastructure and events &mdash; an ecosystem where more people can play, train, compete and grow through sport.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="why" class="alt"><div class="wrap">
+ <div class="center rv"><span class="eyebrow">WHY BIGBLUE?</span><h2>More Than a Sports Facility.</h2>
+ <p class="lead">We bring together different parts of the sporting journey &mdash; from learning and training to infrastructure and experiences.</p></div>
+ <div class="why rv">
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg></div><h4>Dedicated Facilities</h4><p>Purpose-driven environments for gymnastics and badminton.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h4>Structured Coaching</h4><p>Programmes focused on learning, development and progression.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM12 13v4M8 20h8"/></svg></div><h4>Real Sporting Experience</h4><p>Years spent playing, coaching, operating facilities and developing programmes.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5zM3 14l9 5 9-5"/></svg></div><h4>Infrastructure Perspective</h4><p>We understand spaces as developers and as operators and users.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h4>Event Expertise</h4><p>Sporting knowledge plus professional event-management experience.</p></div>
+ </div>
+ <div class="core rv"><b>Sport at the Core.</b> Our common purpose: to get more people playing sport and create opportunities for sporting talent to grow.</div>
+
+ <div class="center rv" style="margin-top:80px"><span class="eyebrow">OUR BIGBLUE ECOSYSTEM</span><h2>One Journey. Four Steps.</h2></div>
+ <div class="eco rv">
+  <div class="node"><div class="c">TRAIN</div><h4>Gymnastics</h4><p>Strength, flexibility, coordination and confidence through structured coaching.</p></div>
+  <div class="node"><div class="c">PLAY</div><h4>Badminton</h4><p>Learn, practise and develop your game across 17+ dedicated courts.</p></div>
+  <div class="node"><div class="c">BUILD</div><h4>Sports Infrastructure</h4><p>Better sporting environments for schools, colleges, clubs, communities and resorts.</p></div>
+  <div class="node"><div class="c">EXPERIENCE</div><h4>Sports Events</h4><p>Tournaments, corporate events, institutional programmes and sporting experiences.</p></div>
+ </div>
+ <div class="bigtag rv">TRAIN. PLAY. BUILD. EXPERIENCE. <span>That's BigBlue.</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <span class="eyebrow" style="color:var(--sky)">CONTACT US</span>
+ <h2>Let's Talk Sport.</h2>
+ <p style="opacity:.85;max-width:680px">Looking for gymnastics or badminton coaching? Planning a new sports facility for your school, college, club, apartment community or resort? Thinking about organising a sporting event? Start the conversation with BigBlue Sports Ventures.</p>
+ <div class="cgrid">
+  <div class="rv-left">
+   <div class="ci"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><b>Address</b><br>9th Cross Road, K R Layout<br>JP Nagar 6th Phase<br>Bengaluru South, Karnataka &ndash; 560078</div></div>
+   <div class="ci"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><div><b>Mobile</b><br><a href="tel:+917619106444">+91 76191 06444</a></div></div>
+   <div class="ci"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><b>Email</b><br><a href="mailto:sports.bigblue@gmail.com">sports.bigblue@gmail.com</a></div></div>
+   <div class="help">
+    <div><b>Gymnastics</b>Enquire about coaching and programmes.</div>
+    <div><b>Badminton</b>Coaching, courts and training.</div>
+    <div><b>Sports Infrastructure</b>Discuss your facility project.</div>
+    <div><b>Sports Events</b>Tell us about your tournament or event.</div>
+   </div>
+  </div>
+  <form id="f" class="rv-right">
+   <h3>Send Us an Enquiry</h3>
+   <label>Name</label><input id="fn" required>
+   <label>Mobile Number</label><input id="fm" type="tel" required>
+   <label>Email Address</label><input id="fe" type="email">
+   <label>I'm Interested In</label>
+   <select id="fi"><option>Gymnastics</option><option>Badminton</option><option>Sports Infrastructure</option><option>Sports Events</option></select>
+   <label>Message</label><textarea id="fx" rows="3"></textarea>
+   <button class="btn p" type="submit">Submit Enquiry</button>
+   <p class="note">Opens WhatsApp with your enquiry pre-filled for the BigBlue team.</p>
+  </form>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="g">
+  <div><a href="#home"><img src="images/logo.jpg" alt="BigBlue Sports Ventures" style="height:80px;width:auto"></a>
+   <p style="margin-top:10px">Building a Healthier Nation. Nurturing Tomorrow's Champions.<br><b style="color:#fff">Train. Play. Build. Experience.</b></p></div>
+  <div><h5>Explore</h5><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#founder">Know Our Founder</a><a href="#contact">Contact Us</a></div>
+  <div><h5>Reach Us</h5><span>9th Cross Road, K R Layout, JP Nagar 6th Phase, Bengaluru South, Karnataka &ndash; 560078</span><a href="tel:+917619106444">+91 76191 06444</a><a href="mailto:sports.bigblue@gmail.com">sports.bigblue@gmail.com</a></div>
+ </div>
+ <div class="copy">Gymnastics | Badminton | Sports Infrastructure | Sports Events<br>&copy; <span id="yr"></span> BigBlue Sports Ventures. All Rights Reserved.</div>
+</div></footer>
+
+<!-- Back to top button -->
+<button class="toTop" id="toTop" aria-label="Back to top">&uarr;</button>
+
+<!-- Cursor trail (desktop only) -->
+<div class="trail" id="trail"></div>
+
+<script>
+// hero slideshow
+const sl=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');let cur=0,tm;
+sl.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>{go(i);reset()};dots.appendChild(d)});
+function go(i){sl[cur].classList.remove('a');dots.children[cur].classList.remove('a');cur=i;sl[cur].classList.add('a');dots.children[cur].classList.add('a')}
+function reset(){clearInterval(tm);tm=setInterval(()=>go((cur+1)%sl.length),5000)}
+go(0);reset();
+
+// nav
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+document.getElementById('bg').onclick=()=>menu.classList.toggle('o');
+menu.addEventListener('click',()=>menu.classList.remove('o'));
+const links=[...document.querySelectorAll('nav a.l')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const toTop=document.getElementById('toTop');
+function onScroll(){
+  nav.classList.toggle('s',scrollY>40);
+  toTop.classList.toggle('show',scrollY>600);
+  let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)k=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===k));
+}
+addEventListener('scroll',onScroll);onScroll();
+
+// back to top
+toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+// reveal animations (all directions)
+const revealSel='.rv, .rv-left, .rv-right, .rv-scale';
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll(revealSel).forEach(e=>io.observe(e));
+
+// animated counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const el=e.target,n=+el.dataset.n;let t=0;
+    const st=()=>{
+      t+=n/60;
+      el.textContent=Math.min(Math.round(t),n).toLocaleString('en-IN')+(t>=n?(el.dataset.s||''):'');
+      if(t<n)requestAnimationFrame(st)
+    };
+    st();co.unobserve(el)
+  }
+}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(e=>co.observe(e));
+
+// preselect interest
+document.querySelectorAll('[data-i]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('fi').value=a.dataset.i}));
+
+// form -> WhatsApp
+document.getElementById('f').onsubmit=e=>{
+  e.preventDefault();
+  const g=id=>document.getElementById(id).value;
+  const m=`Hello BigBlue, I'd like to enquire about ${g('fi')}.%0AName: ${encodeURIComponent(g('fn'))}%0AMobile: ${encodeURIComponent(g('fm'))}%0AEmail: ${encodeURIComponent(g('fe'))}%0A${encodeURIComponent(g('fx'))}`;
+  window.open('https://wa.me/917619106444?text='+m,'_blank')
+};
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// cursor trail (desktop only, respects reduced-motion)
+const trail=document.getElementById('trail');
+const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!prefersReduced&&window.innerWidth>900){
+  let x=0,y=0,tx=0,ty=0;
+  document.addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;trail.style.opacity='.6'});
+  function animTrail(){
+    tx+=(x-tx)*.15;ty+=(y-ty)*.15;
+    trail.style.transform=`translate(${tx-6}px, ${ty-6}px)`;
+    requestAnimationFrame(animTrail)
+  }
+  animTrail();
+}
+
+// parallax hero orbs (subtle)
+if(!prefersReduced){
+  const orbs=document.querySelectorAll('.orb');
+  document.addEventListener('mousemove',e=>{
+    const cx=(e.clientX/window.innerWidth-.5)*2;
+    const cy=(e.clientY/window.innerHeight-.5)*2;
+    orbs.forEach((o,i)=>{
+      const f=(i+1)*8;
+      o.style.marginLeft=cx*f+'px';
+      o.style.marginTop=cy*f+'px';
+    });
+  });
+}
+
+// tilt effect on cards (desktop)
+if(!prefersReduced&&window.innerWidth>900){
+  document.querySelectorAll('.card, .pil, .stg').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5;
+      const y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`translateY(-8px) rotateX(${-y*5}deg) rotateY(${x*5}deg)`;
+    });
+    el.addEventListener('mouseleave',()=>{el.style.transform=''});
+  });
+}
+</script>
+</body>
+</html>
